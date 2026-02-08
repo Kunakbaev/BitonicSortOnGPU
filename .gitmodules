@@ -1,0 +1,4 @@
+[submodule "3rdPartyModules/LoggerLib"]
+	path = 3rdPartyModules/LoggerLib
+	url = https://github.com/Kunakbaev/LoggerLib.git
+	branch = version_2

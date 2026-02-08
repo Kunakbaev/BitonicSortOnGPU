@@ -4,7 +4,7 @@
 
 namespace bitonic_sorts {
 
-template <typename T>
+template <typename T, template <typename> typename Compare>
 class GeneralBitonicSorter {
  public:
   GeneralBitonicSorter(std::vector<T>& arr)
@@ -23,17 +23,23 @@ class GeneralBitonicSorter {
       power_of_two *= 2;
     }
 
-    while (arr.size() < power_of_two) {
-      arr.emplace_back(get_neutral());
+    while (arr_.size() < power_of_two) {
+      arr_.emplace_back(get_filler_element());
     }
   }
 
-  T get_neutral() {
-    return std::numeric_limits<T>::min();
+  T get_filler_element() {
+    // max - it's easier to pop_back(), than pop_front()
+    return std::numeric_limits<T>::max();
+  }
+
+  bool are_equal(const T& lhs, const T& rhs) {
+    return !compare_(lhs, rhs) && !compare_(rhs, lhs);
   }
 
  protected:
   std::vector<T>& arr_;
+  Compare<T> compare_;
   // static constexpr T INF_ = std::numeric_limits<T>::max();
 };
 
